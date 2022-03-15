@@ -59,8 +59,7 @@ metadata.artist = "Ly Trang"
 becomes
 
 ```js
-metadata.artist = {
-  name: "Ly Trang"
+metadata.artist.name = "Ly Trang"
 }
 ```
 
