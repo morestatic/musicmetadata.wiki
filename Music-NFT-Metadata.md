@@ -21,18 +21,18 @@ The current proposal supports very limited information about the artist. Essenti
 While the example below will work, it seems clumsy and will likely become messy. In code, for artist based components, it will be necessary to pass on the whole metadata object rather than just artist properties. 
 
 ```js
-metadata.artist = "Neil Young"
+metadata.artist = "Ly Trang"
 metadata.artistId = "xxx-xxxx-xxxx-xxxx"
-metadata.artistCountry = "cn"
+metadata.artistCountry = "vn"
 ```
 
 What if we made the artist property an object just with a single property currently? The following is likely to be cleaner.
 
 ```js
 metadata.artist = {
-	artist.name = "Neil Young"
+	artist.name = "Ly Trang"
 	artist.id = "xxx-xxxx-xxxx-xxxx"
-	artist.country = "cn"
+	artist.country = "vn"
 }
 ```
 
@@ -53,14 +53,14 @@ metadata.artist.name
 ##### Set Property
 
 ```js
-metadata.artist = "Neil Young"
+metadata.artist = "Ly Trang"
 ```
 
 becomes
 
 ```js
 metadata.artist = {
-	name: "Neil Young"
+	name: "Ly Trang"
 }
 ```
 
