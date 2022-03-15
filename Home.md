@@ -16,7 +16,7 @@ While we don't have the time or energy to elaborate these use cases yet, it woul
 
 ### Limited Artist Information
 
-The current proposal supports very limited information about the artist. Essentially only the name as a single standalone property. What will happen when metadata producers and consumers wish to include further artist info, to support Discovery (e.g. artist country) and Identification (an id for machine processing)? 
+The current proposal supports very limited information about the artist. Essentially only the name as a single standalone property. What will happen when metadata producers and consumers wish to include further artist info, to support Discovery (e.g. artist country) and Identification (e.g. artist id for machine processing)? 
 
 While the example below will work, it seems clumsy and will likely become messy. In code, for artist based components, it will be necessary to pass on the whole metadata object rather than just artist properties. 
 
