@@ -2,7 +2,7 @@
 
 ## Core Purposes
 
-Let's say (an assumption) metadata has the following 3 core purposes. 
+Let's say (an assumption) music metadata has the following 3 core purposes. 
 
 * Presentation
 * Discovery
