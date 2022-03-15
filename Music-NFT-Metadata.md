@@ -65,7 +65,7 @@ metadata.artist = {
 ```
 
 
-### Removing Single Track Constraint
+### Only A Single Track
 
 The current proposal places the asset/media properties at the top-level and then contains release/packaging info under a "project" object. Unfortunately, this makes Music NFTs with more than a single track difficult to consider/implement. 
 
