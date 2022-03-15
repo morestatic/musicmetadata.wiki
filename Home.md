@@ -8,7 +8,7 @@ Let's say (an assumption) metadata has the following 3 core purposes.
 * Discovery
 * Identification
 
-So far the proposal seems to have a primary focus of **Presentation**. However, it is highly likely that demand will soon come for **Discovery** and **Identification**. 
+So far the current proposal seems to have a primary focus of **Presentation**. However, it is highly likely that demand will soon come for **Discovery** and **Identification**. 
 
 While we don't have the time or energy to elaborate these use cases yet, it would be a desirable property of the standard, if evolution / extension to support these was straightforward.
 
