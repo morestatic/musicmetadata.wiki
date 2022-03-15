@@ -10,6 +10,8 @@ Let's say (an assumption) music metadata has the following 3 core purposes.
 
 So far the current proposal seems to have a primary focus of **Presentation**. However, it is highly likely that demand will soon come for **Discovery** and **Identification**. 
 
+In recent years, the single track format has become a significant packaging approach for music releases, due to streaming (spotify, apple music, soundcloud, etc). Music NFTs have followed using this approach and it certainly has benefits. However, physical releases and a large number of artists still choose to release using multiple track formats. There is a hybrid scenario too, where it is possible to either by a single track in a release or all tracks in one go. The current proposal currently makes multiple track NFT releases pretty awkward to handle but it isn't clear that it should do.
+
 While we don't have the time or energy to elaborate these use cases yet, it would be a desirable property of the standard if evolution / extension to support these was straightforward.
 
 ## Current Constraints
