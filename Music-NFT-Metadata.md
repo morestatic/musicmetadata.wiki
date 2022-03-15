@@ -30,9 +30,9 @@ What if we made the artist property an object just with a single property curren
 
 ```js
 metadata.artist = {
-	artist.name = "Ly Trang"
-	artist.id = "xxx-xxxx-xxxx-xxxx"
-	artist.country = "vn"
+  artist.name = "Ly Trang"
+  artist.id = "xxx-xxxx-xxxx-xxxx"
+  artist.country = "vn"
 }
 ```
 
@@ -60,7 +60,7 @@ becomes
 
 ```js
 metadata.artist = {
-	name: "Ly Trang"
+  name: "Ly Trang"
 }
 ```
 
