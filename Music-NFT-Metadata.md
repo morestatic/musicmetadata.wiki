@@ -60,7 +60,6 @@ becomes
 
 ```js
 metadata.artist.name = "Ly Trang"
-}
 ```
 
 
