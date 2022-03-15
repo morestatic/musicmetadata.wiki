@@ -185,12 +185,13 @@ song.duration = newDuration
   "external_url": string,
   "animation_url": string, // if this is lossless audio, should we include a mimeType?
   "attributes": {
-  "artist" : string,
-  "project": string, // nullable
-  "??bpm" : number, // nullable
-  "??key": string, // nullable
-  "genre": string, // nullable
-  "recordLabel": string, // nullable
+    "artist" : string,
+    "project": string, // nullable
+    "??bpm" : number, // nullable
+    "??key": string, // nullable
+    "genre": string, // nullable
+    "recordLabel": string, // nullable
+  }
 //  "losslessAudio": "<uri>", // redundant w/ contentURI & potentially animation_url
 //  "samples": [],
 //  "software": [],
