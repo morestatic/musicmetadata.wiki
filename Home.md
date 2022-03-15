@@ -1,0 +1,295 @@
+# STRUCTURAL CONSIDERATIONS FOR A MUSIC NFT STANDARD
+
+## Core Purposes?
+
+Let's say (an assumption) metadata has the following 3 core purposes. 
+
+* Presentation
+* Discovery
+* Identification
+
+So far the proposal seems to have a primary focus of **Presentation**. However, it is highly likely that demand will soon come for **Discovery** and **Identification**. 
+
+While we don't have the time or energy to elaborate these use cases yet, it would be a desirable property of the standard, if evolution / extension to support these was straightforward.
+
+## Current Constraints
+
+### Limited Artist Information
+
+The current proposal supports very limited information about the artist. Essentially only the name as a single standalone property. What will happen when metadata producers and consumers wish to include further artist info, to support Discovery (e.g. artist country) and Identification (an id for machine processing)? 
+
+While the example below will work, it seems clumsy and will likely become messy. In code, for artist based components, it will be necessary to pass on the whole metadata object rather than just artist properties. 
+
+```js
+metadata.artist = "Neil Young"
+metadata.artistId = "xxx-xxxx-xxxx-xxxx"
+metadata.artistCountry = "cn"
+```
+
+What if we made the artist property an object just with a single property currently? The following is likely to be cleaner.
+
+```js
+metadata.artist = {
+	artist.name = "Neil Young"
+	artist.id = "xxx-xxxx-xxxx-xxxx"
+	artist.country = "cn"
+}
+```
+
+#### Change Impact
+
+##### Get Property
+
+```js
+metadata.artist
+```
+
+becomes
+
+```js
+metadata.artist.name
+```
+
+##### Set Property
+
+```js
+metadata.artist = "Neil Young"
+```
+
+becomes
+
+```js
+metadata.artist = {
+	name: "Neil Young"
+}
+```
+
+
+### Removing Single Track Constraint
+
+The current proposal places the asset/media properties at the top-level and then contains release/packaging info under a "project" object. Unfortunately, this makes Music NFTs with more than a single track difficult to consider/implement. 
+
+If we 'flipped' the structure, so that the current project info was at the top and the track/song info was embedded in an array, then the standard could support EPs and Albums today without change in the future. 
+
+If marketplaces wished to continue focusing on single track releases, then they can fix their track count at 1 with a single track at element 0 of the track array. 
+
+If the Music NFT community also wished to only support a single track with the initial standard, then a 'schema profile' concept could be introduced. This would have a name such as "Song NFT" metadata profile and would require the track count to be fixed at 1 with a single track at element 0 of the track array.
+
+#### Proposal Impact
+
+##### Get Property
+
+```js
+metadata.duration
+```
+
+becomes
+
+```js
+const song = metadata.track[0]
+song.duration
+```
+
+##### Set Property
+
+```js
+metadata.duration = newDuration
+```
+
+becomes
+
+```js
+const song = metadata.track[0]
+song.duration = newDuration
+```
+
+### SCHEMAS
+
+#### AMENDED SCHEMA
+
+```js
+{
+  "version": string, // schema version
+  "title": string,
+  "artist": {
+    "name": string
+  },
+  "artwork": { // project artwork may be different from track artwork
+    "uri": string,
+    "mimeType": string,
+    "nft": { // nullable
+      "chainId": string,
+      "contractAddress": string,
+      "tokenId": number,
+      "externalUrl": string,
+    }
+  },
+  "genre": string, // nullable - added
+  "tags": [string], // nullable - added
+  "notes": string, // nullable
+  "numTracks": number,
+  "type": string, // eg: ep, album, compilation
+  "originalReleaseDate": DateTime ISO8601, // (or sumn) - nullable
+  "recordLabel": string, // nullable
+  "publisher": string, // nullable
+  "compilation": boolean, // this boolean matches ID3 tags but is redundant (very open to removing)
+  "links": [string], // nullable - undecided on this one
+  "tracks": [ {
+    "title": string,
+    "artist": {
+      "name": string
+    },
+    "description": string, // nullable
+    "duration": number, // seconds
+    "mimeType": string,
+    "trackNumber": int, // nullable - starts at 1
+    "artwork": {
+        "uri": string,
+        "mimeType": string,
+        "nft": {...} // nullable
+    },
+    "visualizer": { // nullable
+        "uri": string,
+        "mimeType": string,
+        "nft": {...} // nullable
+    },
+    "genre": string, // nullable
+    "tags": [string], // nullable
+    "lyrics": string, // nullable - could be their own NFT
+    "bpm": number, // nullable
+    "key": string, // nullable - open key notation (e.g. 6a)
+    "language": string, // nullable
+    "license": string,
+    "isrc": string, // nullable
+    "locationCreated": string, // nullable
+    "recordedAt": string, // nullable
+    "originalReleaseDate": DateTime ISO8601, // nullable - open to a different standard
+    "recordLabel": string, // nullable
+    "explicit": boolean, // nullable
+    "credits": [ // nullable
+      {
+        "name": string, // e.g. Daddy Kev
+        "collaboratorType": string, // e.g. composer, songwriter, performer, producer, mixingEngineer, masteringEngineer
+      }
+    ],
+    "links": [string], // nullable
+    "lossyAudio": string, // nullable - possibly redundant w/ animation_url
+    "isInstrumental": boolean,
+    // proposed by Foundation 👇
+    "thumbnail": string,        
+    },
+  } ],
+  // OpenSea standards 👇
+  "image": string,
+  "name": string,
+  "external_url": string,
+  "animation_url": string, // if this is lossless audio, should we include a mimeType?
+  "attributes": {
+  "artist" : string,
+  "project": string, // nullable
+  "??bpm" : number, // nullable
+  "??key": string, // nullable
+  "genre": string, // nullable
+  "recordLabel": string, // nullable
+//  "losslessAudio": "<uri>", // redundant w/ contentURI & potentially animation_url
+//  "samples": [],
+//  "software": [],
+//  "instruments": [],
+//   "isRemix": false,
+//  "originalSong": "", // for remixes
+//  "additionalMedia": [], // how does this compete w/ visualizer?
+//  "livePerformance": {
+//     venue, date, etc
+//  }
+}```
+
+#### CURRENT SCHEMA
+```js
+{
+  "version": string, // schema version
+  "title": string,
+  "artist": string,
+  "description": string, // nullable
+  "duration": number, // seconds
+  "mimeType": string,
+  "trackNumber": int, // nullable - starts at 1
+  "project": { // nullable
+      "title": string,
+      "artwork": { // project artwork may be different from single artwork
+         "uri": string,
+         "mimeType": string,
+         "nft": { // nullable
+             "chainId": string,
+            "contractAddress": string,
+            "tokenId": number,
+             "externalUrl": string,
+         }
+      },
+      "notes": string, // nullable
+      "numTracks": number,
+      "type": string, // eg: ep, album, compilation
+      "originalReleaseDate": DateTime ISO8601, // (or sumn) - nullable
+      "recordLabel": string, // nullable
+      "publisher": string, // nullable
+      "compilation": boolean // this boolean matches ID3 tags but is redundant (very open to removing)
+      "links": [string] // nullable - undecided on this one
+  },
+  "artwork": {
+      "uri": string,
+      "mimeType": string,
+      "nft": {...} // nullable
+  },
+  "visualizer": { // nullable
+      "uri": string,
+      "mimeType": string,
+      "nft": {...} // nullable
+  },
+  "genre": string, // nullable
+  "tags": [string], // nullable
+  "lyrics": string, // nullable - could be their own NFT
+  "bpm": number, // nullable
+  "key": string, // nullable - open key notation (e.g. 6a)
+  "language": string, // nullable
+  "license": string,
+  "isrc": string, // nullable
+  "locationCreated": string, // nullable
+  "recordedAt": string, // nullable
+  "originalReleaseDate": DateTime ISO8601, // nullable - open to a different standard
+  "recordLabel": string, // nullable
+  "explicit": boolean, // nullable
+  "credits": [ // nullable
+      {
+        "name": string, // e.g. Daddy Kev
+        "collaboratorType": string, // e.g. composer, songwriter, performer, producer, mixingEngineer, masteringEngineer
+      }
+  ],
+  "links": [string], // nullable
+  "lossyAudio": string, // nullable - possibly redundant w/ animation_url
+  "isInstrumental": boolean,
+  // proposed by Foundation 👇
+  "thumbnail": string,
+  // OpenSea standards 👇
+  "image": string,
+  "name": string,
+  "external_url": string,
+  "animation_url": string, // if this is lossless audio, should we include a mimeType?
+  "attributes": {
+   "artist" : string,
+   "project": string, // nullable
+   "bpm" : number, // nullable
+   "key": string, // nullable
+   "genre": string, // nullable
+   "recordLabel": string, // nullable
+  }
+//  "losslessAudio": "<uri>", // redundant w/ contentURI & potentially animation_url
+//  "samples": [],
+//  "software": [],
+//  "instruments": [],
+//   "isRemix": false,
+//  "originalSong": "", // for remixes
+//  "additionalMedia": [], // how does this compete w/ visualizer?
+//  "livePerformance": {
+//     venue, date, etc
+//  }
+}```
+
