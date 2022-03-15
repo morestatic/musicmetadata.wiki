@@ -205,6 +205,7 @@ song.duration = newDuration
 }```
 
 #### CURRENT SCHEMA
+
 ```js
 {
   "version": string, // schema version
