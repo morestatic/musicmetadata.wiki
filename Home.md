@@ -73,7 +73,7 @@ If we 'flipped' the structure, so that the current project info was at the top a
 
 If marketplaces wished to continue focusing on single track releases, then they can fix their track count at 1 with a single track at element 0 of the track array. 
 
-If the Music NFT community also wished to only support a single track with the initial standard, then a 'schema profile' concept could be introduced. This would have a name such as "Song NFT" metadata profile and would require the track count to be fixed at 1 with a single track at element 0 of the track array.
+If the Music NFT community also wished to only support a single track as an initial standard, then a 'schema profile' concept could be introduced. This would have a name such as "Song NFT" metadata profile and would require the track count to be fixed at 1 with a single track at element 0 of the track array.
 
 #### Proposal Impact
 
