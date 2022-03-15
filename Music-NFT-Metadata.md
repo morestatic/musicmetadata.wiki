@@ -1,6 +1,6 @@
 # STRUCTURAL CONSIDERATIONS FOR A MUSIC NFT STANDARD
 
-## Core Purposes?
+## Core Purposes
 
 Let's say (an assumption) metadata has the following 3 core purposes. 
 
