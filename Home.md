@@ -202,8 +202,8 @@ song.duration = newDuration
 //  "livePerformance": {
 //     venue, date, etc
 //  }
-}```
-
+}
+```
 
 #### CURRENT SCHEMA
 
