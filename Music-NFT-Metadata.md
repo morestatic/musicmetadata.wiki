@@ -296,3 +296,22 @@ song.duration = newDuration
 //  }
 }```
 
+## Challenges of Supporting Multiple Tracks
+
+Just wanted to add some discussion of challenges related to extending the proposal to support multiple tracks as suggested. 
+
+As mentioned under 'Core Purpose' there is a hybrid scenario where individual tracks on a multiple track release can be purchased. How could this be handled in a Music NFTs world?
+
+Option 1 - Offer Single Track NFT Releases Only
+Option 2 - Offer Single Track NFT Releases with a non NFT Multiple Track Bundle Option (which bundles the single track NFTs)
+Option 3 - Offer Single Track NFT Releases + a Multiple Tracks NFT Release Option 
+
+With the existing proposal, single track NFTs work well for all options. The track as media is purchased and the metadata mostly describes the track, with some context provided by the "project" object. 
+
+With the updated proposal, the single track as part of a set of multiple tracks context is harder to model and starts to feel awkward? Essentially, the 'release' info is provided and then the single track included. There's potential here for the metadata to look like it is missing the other tracks (that weren't purchased). An attribute (or attributes) would need to be included to indicate that this wasn't a full purchase. Feels ugly. 
+
+Another difficulty with multiple track packaging is, should the owner be able to sell individual tracks subsequently? If so, then the single track single NFT model works quite well again. As the track is already separate from the other tracks and can be traded independently. With the multiple tracks proposal then it won't be possible to sell individual tracks (without very weird 'splitting the bundle' functionality). As a note, artists may, or may not, wish to allow un-bundling or reselling of individual tracks from multiple track releases.
+
+Finally, existing smart contracts may also have constraints when handling multiple track releases. For example, Zora includes two fields for token info. One for the media itself and one for the metadata. Current expectations are that the media field is linked to a single media resource and the metadata field to a single metadata description. How would this support multiple tracks? It could be weird. There could be a zip file or similar packaging (which is how DSPs usually deliver) but this wouldn't align to well with current marketplaces, music apps, etc which would be expecting a playable media file.
+
+A challenge with the single track model is how are multiple track packages handled, if only treated as a bundle of separate NFTs? One approach would be to include a release (or project) identifier in the "project" object. This would allow single tracks to be gathered into a single package subsequently (if potentially a little painfully).
