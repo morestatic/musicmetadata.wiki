@@ -304,7 +304,9 @@ Just wanted to add some discussion of challenges related to extending the propos
 As mentioned under 'Core Purpose' there is a hybrid scenario where individual tracks on a multiple track release can be purchased. How could this be handled in a Music NFTs world?
 
 Option 1 - Offer Single Track NFT Releases Only
+
 Option 2 - Offer Single Track NFT Releases with a non NFT Multiple Track Bundle Option (which bundles the single track NFTs)
+
 Option 3 - Offer Single Track NFT Releases + a Multiple Tracks NFT Release Option 
 
 With the existing proposal, single track NFTs work well for all options. The track as media is purchased and the metadata mostly describes the track, with some context provided by the "project" object. 
