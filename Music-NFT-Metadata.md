@@ -294,7 +294,8 @@ song.duration = newDuration
 //  "livePerformance": {
 //     venue, date, etc
 //  }
-}```
+}
+```
 
 ## Challenges of Supporting Multiple Tracks
 
