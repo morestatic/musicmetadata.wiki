@@ -109,99 +109,72 @@ song.duration = newDuration
 
 ```js
 {
-  "version": string, // schema version
-  "title": string,
-  "artist": {
-    "name": string
+  "version": string!, // schema version
+  "title": string!,
+  "artwork": {        // project artwork may be different from single artwork
+    "uri": string!,   // ipfs://<CID>
+    "mimeType": string!,
+    "nft": string,    // caip19 (ref) 
   },
-  "artwork": { // project artwork may be different from track artwork
-    "uri": string,
-    "mimeType": string,
-    "nft": { // nullable
-      "chainId": string,
-      "contractAddress": string,
-      "tokenId": number,
-      "externalUrl": string,
-    }
-  },
-  "genre": string, // nullable - added
-  "tags": [string], // nullable - added
-  "notes": string, // nullable
-  "numTracks": number,
+  "description": string,
   "type": string, // eg: ep, album, compilation
-  "originalReleaseDate": DateTime ISO8601, // (or sumn) - nullable
-  "recordLabel": string, // nullable
-  "publisher": string, // nullable
-  "compilation": boolean, // this boolean matches ID3 tags but is redundant (very open to removing)
-  "links": [string], // nullable - undecided on this one
-  "tracks": [ {
-    "title": string,
-    "artist": {
-      "name": string
-    },
-    "description": string, // nullable
-    "duration": number, // seconds
-    "mimeType": string,
-    "trackNumber": int, // nullable - starts at 1
+  "originalReleaseDate": DateTime ISO8601, // (or sumn)
+  "recordLabel": string, // what is this used for? unstable
+  "publisher": string, // what is this used for? unstable
+  "upc": string
+  "tracks": [{
+    "title": string!,
+    "artist": string!,
+    "description": string,
+    "duration": number!, // seconds
+    "mimeType": string!,
+    "trackNumber": int, // starts at 1
     "artwork": {
-        "uri": string,
-        "mimeType": string,
-        "nft": {...} // nullable
+      "uri": string!,
+      "mimeType": string!,
+      "nft": string, // caip19 (ref) 
     },
     "visualizer": { // nullable
-        "uri": string,
-        "mimeType": string,
-        "nft": {...} // nullable
+      "uri": string!,
+      "mimeType": string!,
+      "nft": string, // caip19 (ref) 
     },
-    "genre": string, // nullable
-    "tags": [string], // nullable
-    "lyrics": string, // nullable - could be their own NFT
-    "bpm": number, // nullable
-    "key": string, // nullable - open key notation (e.g. 6a)
-    "language": string, // nullable
-    "license": string,
-    "isrc": string, // nullable
-    "locationCreated": string, // nullable
-    "recordedAt": string, // nullable
-    "originalReleaseDate": DateTime ISO8601, // nullable - open to a different standard
-    "recordLabel": string, // nullable
-    "explicit": boolean, // nullable
+    "genre": string, // limit: 50 chars
+    "tags": [string],
+    "lyrics": { // nullable
+      "text": string!,
+      "nft": string, // caip19 (ref)
+    },
+    "bpm": number,
+    "key": string, // open key notation (e.g. 6a)
+    "license": string, // TODO - define options
+    "isrc": string,
+    "locationCreated": string, // open for interpretation
+    "originalReleaseDate": DateTime ISO8601,
+    "recordLabel": string,
+    "publisher": string,
     "credits": [ // nullable
       {
-        "name": string, // e.g. Daddy Kev
-        "collaboratorType": string, // e.g. composer, songwriter, performer, producer, mixingEngineer, masteringEngineer
-      }
-    ],
-    "links": [string], // nullable
-    "lossyAudio": string, // nullable - possibly redundant w/ animation_url
-    "isInstrumental": boolean,
-    // proposed by Foundation 👇
-    "thumbnail": string,        
-    },
-  } ],
+        "name": string!, // e.g. Daddy Kev
+        "collaboratorType": string!, // e.g. composer, songwriter, performer, producer, mixingEngineer, masteringEngineer
+      }],
+    "losslessAudio": string!, // URI
+  }]
+  ,
   // OpenSea standards 👇
-  "image": string,
-  "name": string,
-  "external_url": string,
-  "animation_url": string, // if this is lossless audio, should we include a mimeType?
+  "image": string!,
+  "name": string!, // <artist> — <title>
+  "external_url": string!,
+  "animation_url": string!, // lossy audio — test w/ rainbow
   "attributes": {
-    "artist" : string,
-    "project": string, // nullable
-    "??bpm" : number, // nullable
-    "??key": string, // nullable
-    "genre": string, // nullable
-    "recordLabel": string, // nullable
+    "artist": string!, // name collisions
+    "project": string, // name collisions
+    "bpm": number,
+    "key": string,
+    "genre": string,
+    "recordLabel": string,
+    "license": string
   }
-//  "losslessAudio": "<uri>", // redundant w/ contentURI & potentially animation_url
-//  "samples": [],
-//  "software": [],
-//  "instruments": [],
-//   "isRemix": false,
-//  "originalSong": "", // for remixes
-//  "additionalMedia": [], // how does this compete w/ visualizer?
-//  "livePerformance": {
-//     venue, date, etc
-//  }
 }
 ```
 
@@ -209,91 +182,72 @@ song.duration = newDuration
 
 ```js
 {
-  "version": string, // schema version
-  "title": string,
-  "artist": string,
-  "description": string, // nullable
-  "duration": number, // seconds
-  "mimeType": string,
-  "trackNumber": int, // nullable - starts at 1
+  "version": string!, // schema version
+  "title": string!,
+  "artist": string!,
+  "description": string,
+  "duration": number!, // seconds
+  "mimeType": string!,
+  "trackNumber": int, // starts at 1
   "project": { // nullable
-      "title": string,
-      "artwork": { // project artwork may be different from single artwork
-         "uri": string,
-         "mimeType": string,
-         "nft": { // nullable
-             "chainId": string,
-            "contractAddress": string,
-            "tokenId": number,
-             "externalUrl": string,
-         }
-      },
-      "notes": string, // nullable
-      "numTracks": number,
-      "type": string, // eg: ep, album, compilation
-      "originalReleaseDate": DateTime ISO8601, // (or sumn) - nullable
-      "recordLabel": string, // nullable
-      "publisher": string, // nullable
-      "compilation": boolean // this boolean matches ID3 tags but is redundant (very open to removing)
-      "links": [string] // nullable - undecided on this one
+    "title": string!,
+    "artwork": { // project artwork may be different from single artwork
+      "uri": string!, // ipfs://<CID>
+      "mimeType": string!,
+      "nft": string, // caip19 (ref) 
+    },
+    "description": string,
+    "type": string, // eg: ep, album, compilation
+    "originalReleaseDate": DateTime ISO8601, // (or sumn)
+    "recordLabel": string, // what is this used for? unstable
+    "publisher": string, // what is this used for? unstable
+    "upc": string
   },
   "artwork": {
-      "uri": string,
-      "mimeType": string,
-      "nft": {...} // nullable
+    "uri": string!,
+    "mimeType": string!,
+    "nft": string, // caip19 (ref) 
   },
   "visualizer": { // nullable
-      "uri": string,
-      "mimeType": string,
-      "nft": {...} // nullable
+    "uri": string!,
+    "mimeType": string!,
+    "nft": string, // caip19 (ref) 
   },
-  "genre": string, // nullable
-  "tags": [string], // nullable
-  "lyrics": string, // nullable - could be their own NFT
-  "bpm": number, // nullable
-  "key": string, // nullable - open key notation (e.g. 6a)
-  "language": string, // nullable
-  "license": string,
-  "isrc": string, // nullable
-  "locationCreated": string, // nullable
-  "recordedAt": string, // nullable
-  "originalReleaseDate": DateTime ISO8601, // nullable - open to a different standard
-  "recordLabel": string, // nullable
-  "explicit": boolean, // nullable
-  "credits": [ // nullable
-      {
-        "name": string, // e.g. Daddy Kev
-        "collaboratorType": string, // e.g. composer, songwriter, performer, producer, mixingEngineer, masteringEngineer
-      }
-  ],
-  "links": [string], // nullable
-  "lossyAudio": string, // nullable - possibly redundant w/ animation_url
-  "isInstrumental": boolean,
-  // proposed by Foundation 👇
-  "thumbnail": string,
-  // OpenSea standards 👇
-  "image": string,
-  "name": string,
-  "external_url": string,
-  "animation_url": string, // if this is lossless audio, should we include a mimeType?
-  "attributes": {
-   "artist" : string,
-   "project": string, // nullable
-   "bpm" : number, // nullable
-   "key": string, // nullable
-   "genre": string, // nullable
-   "recordLabel": string, // nullable
+  "genre": string, // limit: 50 chars
+  "tags": [string],
+  "lyrics": { // nullable
+    "text": string!,
+    "nft": string, // caip19 (ref)
   }
-//  "losslessAudio": "<uri>", // redundant w/ contentURI & potentially animation_url
-//  "samples": [],
-//  "software": [],
-//  "instruments": [],
-//   "isRemix": false,
-//  "originalSong": "", // for remixes
-//  "additionalMedia": [], // how does this compete w/ visualizer?
-//  "livePerformance": {
-//     venue, date, etc
-//  }
+    "bpm": number,
+  "key": string, // open key notation (e.g. 6a)
+  "license": string, // TODO - define options
+  "isrc": string,
+  "locationCreated": string, // open for interpretation
+  "originalReleaseDate": DateTime ISO8601,
+  "recordLabel": string,
+  "publisher": string,
+  "credits": [ // nullable
+    {
+      "name": string!, // e.g. Daddy Kev
+      "collaboratorType": string!, // e.g. composer, songwriter, performer, producer, mixingEngineer, masteringEngineer
+    }
+  ],
+  "losslessAudio": string!, // URI
+  // OpenSea standards 👇
+  "image": string!,
+  "name": string!, // <artist> — <title>
+  "external_url": string!,
+  "animation_url": string!, // lossy audio — test w/ rainbow
+  "attributes": {
+    "artist": string!, // name collisions
+    "project": string, // name collisions
+    "bpm": number,
+    "key": string,
+    "genre": string,
+    "recordLabel": string,
+    "license": string
+  }
 }
 ```
 
